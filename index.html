@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VoxelCraft (Minecraft-like) - Three.js</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <canvas id="game"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+        <div class="hint" id="hint">
+            <div>Click vào màn hình để điều khiển</div>
+            <div class="sub">WASD: di chuyển • Chuột: nhìn • Space: nhảy • LMB: phá • RMB: đặt • Tab: inventory • Esc:
+                settings</div>
+        </div>
+
+        <div class="crosshair" aria-hidden="true"></div>
+
+        <div class="top-left">
+            <div class="stat" id="fps">FPS: --</div>
+            <div class="stat" id="pos">XYZ: --</div>
+            <div class="stat" id="time">Day: --</div>
+        </div>
+
+        <div class="bottom-left">
+            <div class="label">Block</div>
+            <div class="selected" id="selectedBlock">Grass</div>
+        </div>
+    </div>
+
+    <!-- Inventory -->
+    <div id="inventory" class="panel hidden" role="dialog" aria-modal="true">
+        <div class="panel-header">
+            <div>Inventory</div>
+            <div class="panel-sub">Chọn block để đặt</div>
+        </div>
+
+        <div id="invGrid" class="inv-grid"></div>
+
+        <div class="panel-footer">
+            <div class="kbd">Tab</div>
+            <div>để mở/đóng</div>
+            <div class="dot"></div>
+            <button id="invClose" class="btn">Đóng</button>
+        </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="panel hidden" role="dialog" aria-modal="true">
+        <div class="panel-header">
+            <div>Settings</div>
+            <div class="panel-sub">Tùy chỉnh độ quan trọng & hiệu năng</div>
+        </div>
+
+        <div class="settings-grid">
+            <label class="row">
+                <span>Render Distance (chunks)</span>
+                <input id="settingRenderDistance" type="range" min="2" max="8" step="1" value="4" />
+                <span class="value" id="settingRenderDistanceVal">4</span>
+            </label>
+
+            <label class="row">
+                <span>Shadows</span>
+                <select id="settingShadows">
+                    <option value="off">Off</option>
+                    <option value="on" selected>On</option>
+                </select>
+            </label>
+
+            <label class="row">
+                <span>Day/Night Cycle</span>
+                <select id="settingDayNight">
+                    <option value="on" selected>On</option>
+                    <option value="off">Off</option>
+                </select>
+            </label>
+
+            <label class="row">
+                <span>Difficulty</span>
+                <select id="settingDifficulty">
+                    <option value="peaceful">Peaceful</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </label>
+
+            <div class="divider"></div>
+
+            <div class="row">
+                <span>Visuals (tạm)</span>
+                <button id="settingTextures" class="btn">Toggle block textures</button>
+            </div>
+
+            <div class="row">
+                <span>Mods / Entities (stub)</span>
+                <button id="settingEntities" class="btn">Toggle animals & mobs</button>
+            </div>
+
+            <div class="row">
+                <span>Reset World</span>
+                <button id="resetWorld" class="btn danger">Reset</button>
+            </div>
+        </div>
+
+        <div class="panel-footer">
+            <div class="kbd">Esc</div>
+            <div>để đóng</div>
+            <button id="settingsClose" class="btn">Đóng</button>
+        </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>
